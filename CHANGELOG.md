@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `ExecutionV3`, `DeclarationV3`, `AccountDeploymentV3` and `DeploymentV3` now always use gas amounts and gas prices that were set explicitly. Previously, with all three gas amounts set, explicit prices were replaced by block-derived ones unless all three prices were also set; otherwise every explicit value was replaced by an estimate ([#208]).
+- Decoding a malformed `ByteArray` or `Vec` with `starknet_rust_core::codec::Decode` now returns an error instead of panicking. `ByteArray` decoding rejects a `pending_word_len` above 30 ([#204]).
 
 ## [0.21.0] - 2026-12-22
 
@@ -140,4 +141,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#188]: https://github.com/software-mansion/starknet-rust/pull/188
 [#189]: https://github.com/software-mansion/starknet-rust/pull/189
 [#190]: https://github.com/software-mansion/starknet-rust/pull/190
+[#204]: https://github.com/software-mansion/starknet-rust/pull/204
 [#208]: https://github.com/software-mansion/starknet-rust/pull/208
