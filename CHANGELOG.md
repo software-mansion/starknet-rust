@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Breaking:** `JsonRpcClient::batch_requests` now returns an error when the server leaves a batched request without a response or repeats a response `id`, instead of returning results attributed to the wrong requests; adds a `MissingResponse` variant to the transport error enums ([#206]).
+- **Breaking:** `JsonRpcClient::batch_requests` now returns an error when the server leaves a batched request without a response or repeats a response `id`, instead of returning results attributed to the wrong requests; adds a `MissingResponse` variant to the transport error enums. Custom `JsonRpcTransport` implementations that return a different number of responses than requests now get `ProviderError::ArrayLengthMismatch` ([#206]).
 
 ### Fixed
 
