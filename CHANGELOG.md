@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `ExecutionV3`, `DeclarationV3` and `AccountDeploymentV3` now always use gas amounts and gas prices that were set explicitly. Previously they were replaced by block-derived or estimated values unless all six values, or exactly the three gas amounts, were set ([#208]).
+
 ## [0.21.0] - 2026-12-22
 
 ### Added
@@ -136,3 +140,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#188]: https://github.com/software-mansion/starknet-rust/pull/188
 [#189]: https://github.com/software-mansion/starknet-rust/pull/189
 [#190]: https://github.com/software-mansion/starknet-rust/pull/190
+[#208]: https://github.com/software-mansion/starknet-rust/pull/208
