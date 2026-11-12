@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `CodecError::byte_array_pending_word_length_exceeded` for rejecting an oversized `ByteArray` pending word length ([#204]).
+
 ### Changed
 
 - `ByteArray` decoding now rejects a `pending_word_len` above 30. Values of 31 and 32 were previously accepted ([#204]).
