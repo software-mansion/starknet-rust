@@ -36,6 +36,7 @@ getrandom = { workspace = true, features = ["js"] }
 [dev-dependencies]
 serde_json.workspace = true
 hex-literal.workspace = true
+starknet-rust-signers = { path = ".", features = ["eth"] }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
 speculos-client.workspace = true

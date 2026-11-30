@@ -2984,6 +2984,7 @@ dependencies = [
  "serde",
  "serde_json",
  "speculos-client",
+ "starknet-rust-accounts",
  "starknet-rust-core",
  "starknet-rust-crypto",
  "starknet-rust-providers",
