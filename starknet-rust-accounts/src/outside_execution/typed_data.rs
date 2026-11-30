@@ -256,6 +256,7 @@ mod tests {
         }
     }
 
+    #[cfg(not(target_arch = "wasm32"))]
     #[tokio::test]
     async fn stark_signature_verifies_over_the_authorization() {
         let key = SigningKey::from_secret_scalar(Felt::from(123u64));

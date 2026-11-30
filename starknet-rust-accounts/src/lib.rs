@@ -25,3 +25,5 @@ pub use single_owner::{ExecutionEncoding, SingleOwnerAccount};
 pub struct NotPreparedError;
 
 pub mod outside_execution;
+/// STRK20 privacy-pool wallet workflows.
+pub mod strk20;
