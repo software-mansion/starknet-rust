@@ -121,7 +121,8 @@ starknet-rust-macros.workspace = true
 
 [dev-dependencies]
 serde_json.workspace = true
-starknet-rust-signers = { workspace = true, features = ["ledger"] }
+starknet-rust-signers = { workspace = true, features = ["ledger", "eth"] }
+starknet-rust-accounts = { workspace = true, features = ["eth"] }
 starknet-rust-tokio-tungstenite.workspace = true
 tokio = { workspace = true, features = ["full"] }
 url.workspace = true
@@ -135,6 +136,7 @@ no_unknown_fields = [
 ]
 # Cloudflare Workers provider support
 worker = ["starknet-rust-providers/worker"]
+eth = ["starknet-rust-signers/eth", "starknet-rust-accounts/eth"]
 
 [workspace.lints]
 rustdoc.all = "warn"

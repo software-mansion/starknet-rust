@@ -11,12 +11,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Add support for SNIP-9 outside execution in `starknet_rust::accounts::outside_execution` module ([#188]).
 - Add Merkle tree construction and membership proofs ([#185]).
+- `AccountSigner` trait in `starknet-rust-signers` for signers that serialize signatures in an account-defined layout. It is implemented for `LocalWallet` and `LedgerSigner`, and for `&T`, `Box<T>` and `Arc<T>` ([#190]).
+- `EthSigner`, a secp256k1 signer producing five-felt Cairo `EthSignature` values, and `EthVerifyingKey` to verify them, behind the new `eth` feature ([#190]).
+- `EncodedAccount`, an `Account` implementation that works with any `AccountSigner`, such as `EthSigner` with an Ethereum account contract ([#190]).
+- `EncodedAccountFactory`, an `AccountFactory` implementation that deploys an account with `DEPLOY_ACCOUNT` signed by any `AccountSigner` ([#190]).
 
 ### Changed
 
 - **Breaking:** Ledger integration is now compatible with `coins-ledger` 0.17. `LedgerSigner::new` is synchronous, and custom transports must implement `LedgerTransport` instead of the removed `LedgerAsync` ([#184]).
 - **Breaking:** Ledger APDU status errors now surface through `LedgerError::TransportError`; the `UnknownResponseCode` and `UnsuccessfulRequest` variants were removed ([#184]).
 - Building with the `ledger` feature on Linux now requires the `libudev` development package, such as `libudev-dev` on Debian and Ubuntu ([#184]).
+- **Breaking:** `LocalWallet` and `LedgerSigner` now implement `AccountSigner` in addition to `Signer`, so an unqualified `signer.is_interactive(..)` call no longer resolves. Call it through `Signer::is_interactive(&signer, ..)` ([#190]).
 
 ## [0.20.1] - 2026-10-22
 
@@ -126,3 +131,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#184]: https://github.com/software-mansion/starknet-rust/pull/184
 [#185]: https://github.com/software-mansion/starknet-rust/pull/185
 [#188]: https://github.com/software-mansion/starknet-rust/pull/188
+[#190]: https://github.com/software-mansion/starknet-rust/pull/190

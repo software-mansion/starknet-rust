@@ -2984,6 +2984,7 @@ dependencies = [
  "serde",
  "serde_json",
  "speculos-client",
+ "starknet-rust-accounts",
  "starknet-rust-core",
  "starknet-rust-crypto",
  "starknet-rust-providers",
@@ -2991,6 +2992,7 @@ dependencies = [
  "test-common",
  "thiserror 2.0.21",
  "tokio",
+ "url",
 ]
 
 [[package]]
@@ -3126,8 +3128,11 @@ dependencies = [
  "crypto-bigint",
  "eth-keystore",
  "getrandom 0.2.17",
+ "hex-literal",
+ "k256",
  "rand 0.8.8",
  "semver",
+ "serde_json",
  "speculos-client",
  "starknet-rust-core",
  "starknet-rust-crypto",
