@@ -3,14 +3,13 @@
 # Runs the `EthSigner` integration test on a fresh local `starknet-devnet`: an OpenZeppelin
 # `EthAccountUpgradeable` account deploys itself with `DEPLOY_ACCOUNT`, then sends a transfer.
 #
-# Uses `starknet-devnet` from `PATH` when available. Otherwise downloads the pinned release, which
-# is only supported on x86_64 Linux.
+# Uses `starknet-devnet` from `PATH` when it matches the pinned version, and otherwise downloads
+# that version. Supports Linux and macOS, on x86_64 and arm64.
 
 set -euo pipefail
 
-DEVNET_VERSION="0.7.2"
-DEVNET_SHA256="fbcc9aa0159619c29e3cca3a83f350640f60d960f43896ad1c569223a51de0fc"
-DEVNET_PORT="${DEVNET_PORT:-5190}"
+DEVNET_VERSION="0.12.0"
+DEVNET_PORT="${DEVNET_PORT:-5000}"
 DEVNET_URL="http://127.0.0.1:${DEVNET_PORT}"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -25,12 +24,25 @@ cleanup() {
 }
 trap cleanup EXIT
 
+case "$(uname -s)/$(uname -m)" in
+  Linux/x86_64)  target="x86_64-unknown-linux-musl" ;;
+  Linux/aarch64) target="aarch64-unknown-linux-gnu" ;;
+  Darwin/x86_64) target="x86_64-apple-darwin" ;;
+  Darwin/arm64)  target="aarch64-apple-darwin" ;;
+  *) echo "no starknet-devnet build for $(uname -s)/$(uname -m)" >&2; exit 1 ;;
+esac
+
+# Reuse an installed devnet only when it is the pinned version, so a local run tests what CI tests.
+installed=""
 if command -v starknet-devnet >/dev/null; then
+  installed="$(starknet-devnet --version 2>/dev/null | awk '{print $2}')"
+fi
+
+if [ "$installed" = "$DEVNET_VERSION" ]; then
   devnet="starknet-devnet"
 else
   curl --fail --silent --show-error --location --output "$WORK_DIR/devnet.tar.gz" \
-    "https://github.com/starknet-io/starknet-devnet/releases/download/v${DEVNET_VERSION}/starknet-devnet-x86_64-unknown-linux-musl.tar.gz"
-  echo "${DEVNET_SHA256}  $WORK_DIR/devnet.tar.gz" | sha256sum --check
+    "https://github.com/starknet-io/starknet-devnet/releases/download/v${DEVNET_VERSION}/starknet-devnet-${target}.tar.gz"
   tar -xzf "$WORK_DIR/devnet.tar.gz" -C "$WORK_DIR" starknet-devnet
   devnet="$WORK_DIR/starknet-devnet"
 fi
