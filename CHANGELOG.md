@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add support for SNIP-9 outside execution in `starknet_rust::accounts::outside_execution` module ([#188]).
+- Add Merkle tree construction and membership proofs ([#185]).
 - `AccountSigner` trait in `starknet-rust-signers` for signers that serialize signatures in an account-defined layout. It is implemented for `LocalWallet` and `LedgerSigner`, and for `&T`, `Box<T>` and `Arc<T>` ([#190]).
 - `EthSigner`, a secp256k1 signer producing five-felt Cairo `EthSignature` values, and `EthVerifyingKey` to verify them, behind the new `eth` feature ([#190]).
 - `EncodedAccount`, an `Account` implementation that works with any `AccountSigner`, such as `EthSigner` with an Ethereum account contract ([#190]).
@@ -127,4 +129,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#170]: https://github.com/software-mansion/starknet-rust/pull/170
 [#176]: https://github.com/software-mansion/starknet-rust/pull/176
 [#184]: https://github.com/software-mansion/starknet-rust/pull/184
+[#185]: https://github.com/software-mansion/starknet-rust/pull/185
+[#188]: https://github.com/software-mansion/starknet-rust/pull/188
 [#190]: https://github.com/software-mansion/starknet-rust/pull/190
