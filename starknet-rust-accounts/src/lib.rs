@@ -26,3 +26,4 @@ pub struct NotPreparedError;
 
 /// Fast execution with bounded pre-confirmation and nonce readiness checks.
 pub mod fast_execution;
+pub mod outside_execution;
