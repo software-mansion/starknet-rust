@@ -24,4 +24,6 @@ pub use single_owner::{ExecutionEncoding, SingleOwnerAccount};
 #[error("Not all fields are prepared")]
 pub struct NotPreparedError;
 
+mod encoded;
+pub use encoded::{EncodedAccount, EncodedSignError};
 pub mod outside_execution;
