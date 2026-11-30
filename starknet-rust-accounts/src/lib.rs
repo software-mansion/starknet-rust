@@ -24,5 +24,6 @@ pub use single_owner::{ExecutionEncoding, SingleOwnerAccount};
 #[error("Not all fields are prepared")]
 pub struct NotPreparedError;
 
+pub mod outside_execution;
 /// Browser wallet API clients and transports.
 pub mod wallet;
