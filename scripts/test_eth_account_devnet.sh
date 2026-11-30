@@ -52,4 +52,4 @@ DEVNET_ACCOUNT_PRIVATE_KEY="$(echo "$funder" | jq --exit-status --raw-output '.r
 export DEVNET_ACCOUNT_ADDRESS DEVNET_ACCOUNT_PRIVATE_KEY
 
 cd "$REPO_ROOT"
-cargo test --locked -p starknet-rust-accounts --features eth --test eth_account -- --ignored
+cargo test --locked -p starknet-rust-accounts --test eth_account -- --ignored
