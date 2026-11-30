@@ -187,7 +187,8 @@ pub fn recover(message: &Felt, r: &Felt, s: &Felt, v: &Felt) -> Result<Felt, Rec
         return Err(RecoverError::InvalidV);
     }
 
-    let full_r = AffinePoint::new_from_x(r, false).ok_or(RecoverError::InvalidR)?;
+    // `v` is the parity of the y-coordinate of the point whose x-coordinate is `r`
+    let full_r = AffinePoint::new_from_x(r, v == &Felt::ONE).ok_or(RecoverError::InvalidR)?;
     let full_rs = &full_r * *s;
 
     let zg = &GENERATOR * *message;
@@ -360,6 +361,52 @@ mod tests {
         let public_key = recover(&message, &signature.r, &signature.s, &signature.v).unwrap();
 
         assert_eq!(get_public_key(&private_key), public_key);
+    }
+
+    #[test]
+    #[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+    fn test_recover_odd_y() {
+        let private_key = Felt::from_hex_unchecked(
+            "0x0000000000000000000000000000000000000000000000000000000000000001",
+        );
+        let message = Felt::from_hex_unchecked(
+            "0x0000000000000000000000000000000000000000000000000000000000000002",
+        );
+        // `k = 1` gives a point `R` with an odd y-coordinate, hence `v = 1`
+        let k = Felt::from_hex_unchecked(
+            "0x0000000000000000000000000000000000000000000000000000000000000001",
+        );
+
+        let signature = sign(&private_key, &message, &k).unwrap();
+        assert_eq!(signature.v, Felt::ONE);
+        let public_key = recover(&message, &signature.r, &signature.s, &signature.v).unwrap();
+
+        assert_eq!(get_public_key(&private_key), public_key);
+    }
+
+    #[test]
+    #[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+    fn test_recover_both_parities() {
+        let private_key = Felt::from_hex_unchecked(
+            "0x03c1e9550e66958296d11b60f8e8e7a7ad990d07fa65d5f7652c4a6c87d4e3cc",
+        );
+        let message = Felt::from_hex_unchecked(
+            "0x0000000000000000000000000000000000000000000000000000000000000002",
+        );
+        let public_key = get_public_key(&private_key);
+
+        let mut seen_v = [false; 2];
+        for k in 1u64..=16 {
+            let signature = sign(&private_key, &message, &Felt::from(k)).unwrap();
+            seen_v[usize::from(signature.v == Felt::ONE)] = true;
+            assert_eq!(
+                recover(&message, &signature.r, &signature.s, &signature.v).unwrap(),
+                public_key,
+                "k = {k}, v = {}",
+                signature.v
+            );
+        }
+        assert_eq!(seen_v, [true, true]);
     }
 
     #[test]
