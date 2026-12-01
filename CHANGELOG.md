@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `ExecutionV3`, `DeclarationV3`, `AccountDeploymentV3` and `DeploymentV3` now always use gas amounts and gas prices that were set explicitly. Previously, with all three gas amounts set, explicit prices were replaced by block-derived ones unless all three prices were also set; otherwise every explicit value was replaced by an estimate ([#208]).
 
+### Removed
+
+- **Breaking:** Removed the deprecated `SequencerGatewayProvider` from `starknet-rust-providers`, together with the `sequencer` module, the `SequencerGatewayProviderError` re-export and the `AnyProvider::SequencerGateway` variant. Use `JsonRpcClient` instead ([#220]).
+
 ## [0.21.0] - 2026-12-22
 
 ### Added
@@ -141,3 +145,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#189]: https://github.com/software-mansion/starknet-rust/pull/189
 [#190]: https://github.com/software-mansion/starknet-rust/pull/190
 [#208]: https://github.com/software-mansion/starknet-rust/pull/208
+[#220]: https://github.com/software-mansion/starknet-rust/pull/220
