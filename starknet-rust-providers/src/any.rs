@@ -13,7 +13,7 @@ use starknet_rust_core::types::{
 };
 
 use crate::{
-    Provider, ProviderError, ProviderRequestData, ProviderResponseData, SequencerGatewayProvider,
+    Provider, ProviderError, ProviderRequestData, ProviderResponseData,
     jsonrpc::{HttpTransport, JsonRpcClient},
 };
 
@@ -30,8 +30,6 @@ use crate::{
 pub enum AnyProvider {
     /// JSON-RPC provider.
     JsonRpcHttp(JsonRpcClient<HttpTransport>),
-    /// Sequencer gateway provider.
-    SequencerGateway(SequencerGatewayProvider),
 }
 
 #[cfg_attr(not(target_arch = "wasm32"), async_trait)]
@@ -41,9 +39,6 @@ impl Provider for AnyProvider {
         match self {
             Self::JsonRpcHttp(inner) => {
                 <JsonRpcClient<HttpTransport> as Provider>::spec_version(inner).await
-            }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::spec_version(inner).await
             }
         }
     }
@@ -73,10 +68,6 @@ impl Provider for AnyProvider {
                 )
                 .await
             }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::get_block_with_tx_hashes(inner, block_id)
-                    .await
-            }
         }
     }
 
@@ -91,14 +82,6 @@ impl Provider for AnyProvider {
         match self {
             Self::JsonRpcHttp(inner) => {
                 <JsonRpcClient<HttpTransport> as Provider>::get_block_with_txs(
-                    inner,
-                    block_id,
-                    response_flags,
-                )
-                .await
-            }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::get_block_with_txs(
                     inner,
                     block_id,
                     response_flags,
@@ -125,14 +108,6 @@ impl Provider for AnyProvider {
                 )
                 .await
             }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::get_block_with_receipts(
-                    inner,
-                    block_id,
-                    response_flags,
-                )
-                .await
-            }
         }
     }
 
@@ -146,9 +121,6 @@ impl Provider for AnyProvider {
         match self {
             Self::JsonRpcHttp(inner) => {
                 <JsonRpcClient<HttpTransport> as Provider>::get_state_update(inner, block_id).await
-            }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::get_state_update(inner, block_id).await
             }
         }
     }
@@ -176,16 +148,6 @@ impl Provider for AnyProvider {
                 )
                 .await
             }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::get_storage_at(
-                    inner,
-                    contract_address,
-                    key,
-                    block_id,
-                    response_flags,
-                )
-                .await
-            }
         }
     }
 
@@ -200,10 +162,6 @@ impl Provider for AnyProvider {
                     transaction_hash,
                 )
                 .await
-            }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::get_messages_status(inner, transaction_hash)
-                    .await
             }
         }
     }
@@ -223,13 +181,6 @@ impl Provider for AnyProvider {
                 )
                 .await
             }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::get_transaction_status(
-                    inner,
-                    transaction_hash,
-                )
-                .await
-            }
         }
     }
 
@@ -244,14 +195,6 @@ impl Provider for AnyProvider {
         match self {
             Self::JsonRpcHttp(inner) => {
                 <JsonRpcClient<HttpTransport> as Provider>::get_transaction_by_hash(
-                    inner,
-                    transaction_hash,
-                    response_flags,
-                )
-                .await
-            }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::get_transaction_by_hash(
                     inner,
                     transaction_hash,
                     response_flags,
@@ -280,15 +223,6 @@ impl Provider for AnyProvider {
                 )
                 .await
             }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::get_transaction_by_block_id_and_index(
-                    inner,
-                    block_id,
-                    index,
-                    response_flags,
-                )
-                .await
-            }
         }
     }
 
@@ -302,13 +236,6 @@ impl Provider for AnyProvider {
         match self {
             Self::JsonRpcHttp(inner) => {
                 <JsonRpcClient<HttpTransport> as Provider>::get_transaction_receipt(
-                    inner,
-                    transaction_hash,
-                )
-                .await
-            }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::get_transaction_receipt(
                     inner,
                     transaction_hash,
                 )
@@ -331,9 +258,6 @@ impl Provider for AnyProvider {
                 <JsonRpcClient<HttpTransport> as Provider>::get_class(inner, block_id, class_hash)
                     .await
             }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::get_class(inner, block_id, class_hash).await
-            }
         }
     }
 
@@ -349,14 +273,6 @@ impl Provider for AnyProvider {
         match self {
             Self::JsonRpcHttp(inner) => {
                 <JsonRpcClient<HttpTransport> as Provider>::get_class_hash_at(
-                    inner,
-                    block_id,
-                    contract_address,
-                )
-                .await
-            }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::get_class_hash_at(
                     inner,
                     block_id,
                     contract_address,
@@ -384,14 +300,6 @@ impl Provider for AnyProvider {
                 )
                 .await
             }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::get_class_at(
-                    inner,
-                    block_id,
-                    contract_address,
-                )
-                .await
-            }
         }
     }
 
@@ -406,10 +314,6 @@ impl Provider for AnyProvider {
                 )
                 .await
             }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::get_block_transaction_count(inner, block_id)
-                    .await
-            }
         }
     }
 
@@ -421,9 +325,6 @@ impl Provider for AnyProvider {
         match self {
             Self::JsonRpcHttp(inner) => {
                 <JsonRpcClient<HttpTransport> as Provider>::call(inner, request, block_id).await
-            }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::call(inner, request, block_id).await
             }
         }
     }
@@ -442,15 +343,6 @@ impl Provider for AnyProvider {
         match self {
             Self::JsonRpcHttp(inner) => {
                 <JsonRpcClient<HttpTransport> as Provider>::estimate_fee(
-                    inner,
-                    request,
-                    simulation_flags,
-                    block_id,
-                )
-                .await
-            }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::estimate_fee(
                     inner,
                     request,
                     simulation_flags,
@@ -477,12 +369,6 @@ impl Provider for AnyProvider {
                 )
                 .await
             }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::estimate_message_fee(
-                    inner, message, block_id,
-                )
-                .await
-            }
         }
     }
 
@@ -490,9 +376,6 @@ impl Provider for AnyProvider {
         match self {
             Self::JsonRpcHttp(inner) => {
                 <JsonRpcClient<HttpTransport> as Provider>::block_number(inner).await
-            }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::block_number(inner).await
             }
         }
     }
@@ -502,9 +385,6 @@ impl Provider for AnyProvider {
             Self::JsonRpcHttp(inner) => {
                 <JsonRpcClient<HttpTransport> as Provider>::block_hash_and_number(inner).await
             }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::block_hash_and_number(inner).await
-            }
         }
     }
 
@@ -513,9 +393,6 @@ impl Provider for AnyProvider {
             Self::JsonRpcHttp(inner) => {
                 <JsonRpcClient<HttpTransport> as Provider>::chain_id(inner).await
             }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::chain_id(inner).await
-            }
         }
     }
 
@@ -523,9 +400,6 @@ impl Provider for AnyProvider {
         match self {
             Self::JsonRpcHttp(inner) => {
                 <JsonRpcClient<HttpTransport> as Provider>::syncing(inner).await
-            }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::syncing(inner).await
             }
         }
     }
@@ -539,15 +413,6 @@ impl Provider for AnyProvider {
         match self {
             Self::JsonRpcHttp(inner) => {
                 <JsonRpcClient<HttpTransport> as Provider>::get_events(
-                    inner,
-                    filter,
-                    continuation_token,
-                    chunk_size,
-                )
-                .await
-            }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::get_events(
                     inner,
                     filter,
                     continuation_token,
@@ -571,10 +436,6 @@ impl Provider for AnyProvider {
                     contract_address,
                 )
                 .await
-            }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::get_nonce(inner, block_id, contract_address)
-                    .await
             }
         }
     }
@@ -603,16 +464,6 @@ impl Provider for AnyProvider {
                 )
                 .await
             }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::get_storage_proof(
-                    inner,
-                    block_id,
-                    class_hashes,
-                    contract_addresses,
-                    contracts_storage_keys,
-                )
-                .await
-            }
         }
     }
 
@@ -626,13 +477,6 @@ impl Provider for AnyProvider {
         match self {
             Self::JsonRpcHttp(inner) => {
                 <JsonRpcClient<HttpTransport> as Provider>::add_invoke_transaction(
-                    inner,
-                    invoke_transaction,
-                )
-                .await
-            }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::add_invoke_transaction(
                     inner,
                     invoke_transaction,
                 )
@@ -656,13 +500,6 @@ impl Provider for AnyProvider {
                 )
                 .await
             }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::add_declare_transaction(
-                    inner,
-                    declare_transaction,
-                )
-                .await
-            }
         }
     }
 
@@ -676,13 +513,6 @@ impl Provider for AnyProvider {
         match self {
             Self::JsonRpcHttp(inner) => {
                 <JsonRpcClient<HttpTransport> as Provider>::add_deploy_account_transaction(
-                    inner,
-                    deploy_account_transaction,
-                )
-                .await
-            }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::add_deploy_account_transaction(
                     inner,
                     deploy_account_transaction,
                 )
@@ -706,10 +536,6 @@ impl Provider for AnyProvider {
                 )
                 .await
             }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::trace_transaction(inner, transaction_hash)
-                    .await
-            }
         }
     }
 
@@ -727,15 +553,6 @@ impl Provider for AnyProvider {
         match self {
             Self::JsonRpcHttp(inner) => {
                 <JsonRpcClient<HttpTransport> as Provider>::simulate_transactions(
-                    inner,
-                    block_id,
-                    transactions,
-                    simulation_flags,
-                )
-                .await
-            }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::simulate_transactions(
                     inner,
                     block_id,
                     transactions,
@@ -763,14 +580,6 @@ impl Provider for AnyProvider {
                 )
                 .await
             }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::trace_block_transactions(
-                    inner,
-                    block_id,
-                    trace_flags,
-                )
-                .await
-            }
         }
     }
 
@@ -784,9 +593,6 @@ impl Provider for AnyProvider {
         match self {
             Self::JsonRpcHttp(inner) => {
                 <JsonRpcClient<HttpTransport> as Provider>::batch_requests(inner, requests).await
-            }
-            Self::SequencerGateway(inner) => {
-                <SequencerGatewayProvider as Provider>::batch_requests(inner, requests).await
             }
         }
     }
