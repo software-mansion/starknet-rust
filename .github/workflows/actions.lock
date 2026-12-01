@@ -21,7 +21,7 @@ workflows:
     '.github/workflows/lint.yaml':
         - 'actions-rs/toolchain@v1.0.7'
         - 'actions/checkout@v7.0.1'
-        - 'crate-ci/typos@00f422f3b19c57bc6338715ebfe3316d38768461'
+        - 'crate-ci/typos@276087d9a4f06398b3e04825487805e2d7375888'
         - 'swatinem/rust-cache@v2.9.3'
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
@@ -61,9 +61,9 @@ dependencies:
         commit: 'sha1-4391f3da665fdf50b6810c1a66712fb9ba21aa93'
         owner_id: 44036562
         repo_id: 200437066
-    'crate-ci/typos@00f422f3b19c57bc6338715ebfe3316d38768461':
-        ref: 'v1.50.3'
-        commit: 'sha1-00f422f3b19c57bc6338715ebfe3316d38768461'
+    'crate-ci/typos@276087d9a4f06398b3e04825487805e2d7375888':
+        ref: 'v1.52.2'
+        commit: 'sha1-276087d9a4f06398b3e04825487805e2d7375888'
         owner_id: 36412122
         repo_id: 181782286
     'dtolnay/rust-toolchain@v1':
