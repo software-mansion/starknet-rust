@@ -387,6 +387,71 @@ mod tests {
 
     #[test]
     #[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+    fn test_message_hash_v1_with_i128_values() {
+        let raw = r#"{
+  "types": {
+    "StarknetDomain": [
+      { "name": "name", "type": "shortstring" },
+      { "name": "version", "type": "shortstring" },
+      { "name": "chainId", "type": "shortstring" },
+      { "name": "revision", "type": "shortstring" }
+    ],
+    "Example Message": [
+      { "name": "Bool", "type": "bool" },
+      { "name": "I128", "type": "i128" },
+      { "name": "Classhash", "type": "ClassHash" },
+      { "name": "Timestamp", "type": "timestamp" },
+      { "name": "Short1", "type": "shortstring" },
+      { "name": "Short2", "type": "shortstring" },
+      { "name": "Short3", "type": "shortstring" }
+    ]
+  },
+  "primaryType": "Example Message",
+  "domain": {
+    "name": "Starknet Example",
+    "version": "1",
+    "chainId": "SN_MAIN",
+    "revision": "1"
+  },
+  "message": {
+    "Bool": true,
+    "I128": I128_VALUE,
+    "Classhash": "0x1234",
+    "Timestamp": 1234,
+    "Short1": 123,
+    "Short2": "0x123",
+    "Short3": "hello"
+  }
+}"#;
+
+        // Expected hashes computed with starknet.js 10.8.0 `typedData.getMessageHash`.
+        let positive = Felt::from_hex_unchecked(
+            "0x05e68441fa02fb32c7d686af2a28f53c01533bcff7ddca5f4ca50eb5e750d38c",
+        );
+        let negative = Felt::from_hex_unchecked(
+            "0x0795c7e03a0ef83c4e3dee6942ef64d4126a91cafbda207356dae1de3bed4063",
+        );
+
+        for (value, expected) in [
+            ("123", positive),
+            ("\"123\"", positive),
+            ("-123", negative),
+            ("\"-123\"", negative),
+        ] {
+            let data =
+                serde_json::from_str::<TypedData>(&raw.replace("I128_VALUE", value)).unwrap();
+
+            assert_eq!(
+                data.message_hash(Felt::from_hex_unchecked("0x1234"))
+                    .unwrap(),
+                expected,
+                "i128 value {value}"
+            );
+        }
+    }
+
+    #[test]
+    #[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
     fn test_message_hash_v1_with_preset() {
         let raw = r#"{
   "types": {
