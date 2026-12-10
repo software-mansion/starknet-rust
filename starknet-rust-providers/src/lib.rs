@@ -29,3 +29,6 @@ pub use any::AnyProvider;
 
 // Re-export
 pub use url::Url;
+
+mod versioned;
+pub use versioned::VersionedProvider;
