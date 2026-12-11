@@ -54,6 +54,11 @@ where
             .parse()
             .map_err(VersionedProviderError::InvalidRequirements)?;
 
+        req.matches(&node_version)
+            .ok_or(VersionedProviderError::RequirementsNotMet(
+                node_version.clone(),
+            ))?;
+
         Ok(Self {
             inner,
             node_version,
@@ -618,6 +623,8 @@ pub enum VersionedProviderError {
     InvalidRequirements(semver::Error),
     #[error("Starknet JSON-RPC {0} or later is required")]
     IncompatibleVersion(semver::Version),
+    #[error("todo")]
+    RequirementsNotMet(semver::Version),
 }
 
 impl From<VersionedProviderError> for ProviderError {
