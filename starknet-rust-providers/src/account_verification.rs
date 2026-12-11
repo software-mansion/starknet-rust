@@ -1,8 +1,17 @@
 //! Account signature verification and SRC-5 interface discovery.
 //!
-//! RPC failures and contract reverts remain errors: they are never silently treated as an invalid
-//! signature or an unsupported interface. Custom account ABIs can supply their own selector and
-//! explicit success values through [`SignatureVerificationOptions`](crate::account_verification::SignatureVerificationOptions).
+//! [`verify_message_hash`](crate::account_verification::verify_message_hash) and
+//! [`verify_typed_data`](crate::account_verification::verify_typed_data) ask the account contract
+//! itself to check a signature, so they work with custom account signer schemes. By default they
+//! call `is_valid_signature` with `(hash, signature_length, signature...)` and accept SNIP-6's
+//! `VALID` or the legacy `1` as valid and `0` as invalid. For an older account's camelCase
+//! selector or other return conventions, pass explicit
+//! [`SignatureVerificationOptions`](crate::account_verification::SignatureVerificationOptions).
+//!
+//! Every helper takes an explicit [`BlockId`](starknet_rust_core::types::BlockId) that controls
+//! the state used for verification. Unrecognized return values, malformed responses, RPC failures
+//! and contract reverts are errors: they are never silently treated as an invalid signature or an
+//! unsupported interface.
 
 use crate::{Provider, ProviderError};
 use starknet_rust_core::{
@@ -45,7 +54,7 @@ impl Default for SignatureVerificationOptions {
 }
 
 /// Queries SRC-5 `supports_interface`. A missing contract or entrypoint is an error.
-pub async fn supports_interface<P: Provider + Sync + ?Sized>(
+pub async fn supports_interface<P: Provider + ?Sized>(
     provider: &P,
     account: Felt,
     interface_id: Felt,
@@ -70,7 +79,7 @@ pub async fn supports_interface<P: Provider + Sync + ?Sized>(
 
 /// Verifies an already-hashed message by calling its account contract.
 /// The calldata layout is `(hash, signature_length, signature...)`.
-pub async fn verify_message_hash<P: Provider + Sync + ?Sized>(
+pub async fn verify_message_hash<P: Provider + ?Sized>(
     provider: &P,
     account: Felt,
     message_hash: Felt,
@@ -110,7 +119,7 @@ pub async fn verify_message_hash<P: Provider + Sync + ?Sized>(
 }
 
 /// Hashes SNIP-12 typed data for the account and verifies it on chain.
-pub async fn verify_typed_data<P: Provider + Sync + ?Sized>(
+pub async fn verify_typed_data<P: Provider + ?Sized>(
     provider: &P,
     account: Felt,
     message: &TypedData,
