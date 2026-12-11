@@ -27,3 +27,6 @@ pub struct NotPreparedError;
 mod encoded;
 pub use encoded::EncodedAccount;
 pub mod outside_execution;
+
+/// Account signature verification and SRC-5 interface discovery.
+pub mod account_verification;

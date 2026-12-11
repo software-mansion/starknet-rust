@@ -13,11 +13,11 @@
 //! and contract reverts are errors: they are never silently treated as an invalid signature or an
 //! unsupported interface.
 
-use crate::{Provider, ProviderError};
 use starknet_rust_core::{
     types::{BlockId, Felt, FunctionCall, TypedData, typed_data::TypedDataError},
     utils::get_selector_from_name,
 };
+use starknet_rust_providers::{Provider, ProviderError};
 
 /// Errors while hashing a message, calling an account, or decoding its response.
 #[derive(Debug, thiserror::Error)]
@@ -141,13 +141,13 @@ pub async fn verify_typed_data<P: Provider + ?Sized>(
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tests {
     use super::*;
-    use crate::{
-        JsonRpcClient, ProviderRequestData,
-        jsonrpc::{JsonRpcMethod, JsonRpcResponse, JsonRpcTransport},
-    };
     use async_trait::async_trait;
     use serde::{Serialize, de::DeserializeOwned};
     use serde_json::{Value, json};
+    use starknet_rust_providers::{
+        JsonRpcClient, ProviderRequestData,
+        jsonrpc::{JsonRpcMethod, JsonRpcResponse, JsonRpcTransport},
+    };
     use std::sync::Mutex;
     struct Mock {
         response: Value,

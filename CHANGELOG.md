@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `EthSigner`, a secp256k1 signer producing five-felt Cairo `EthSignature` values, and `EthVerifyingKey` to verify them, behind the new `eth` feature ([#190]).
 - `EncodedAccount`, an `Account` implementation that works with any `AccountSigner`, such as `EthSigner` with an Ethereum account contract ([#190]).
 - `EncodedAccountFactory`, an `AccountFactory` implementation that deploys an account with `DEPLOY_ACCOUNT` signed by any `AccountSigner` ([#190]).
+- `starknet_rust::accounts::account_verification` module with `verify_message_hash` and `verify_typed_data`, which verify a signature by calling the account's `is_valid_signature`, and `supports_interface` for SRC-5 interface checks ([#189]).
 
 ### Changed
 
@@ -131,4 +132,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#184]: https://github.com/software-mansion/starknet-rust/pull/184
 [#185]: https://github.com/software-mansion/starknet-rust/pull/185
 [#188]: https://github.com/software-mansion/starknet-rust/pull/188
+[#189]: https://github.com/software-mansion/starknet-rust/pull/189
 [#190]: https://github.com/software-mansion/starknet-rust/pull/190
