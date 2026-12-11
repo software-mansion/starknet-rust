@@ -35,7 +35,7 @@ jobs:
 
       - name: "Install black"
         run: |
-          pip install git+https://github.com/psf/black
+          pip install black==26.12.0
 
       - name: "Check Markdown format"
         run: |
