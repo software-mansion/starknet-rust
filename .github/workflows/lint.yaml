@@ -15,7 +15,7 @@ jobs:
         uses: "actions/checkout@v7.0.1"
 
       - name: "Check typos"
-        uses: "crate-ci/typos@276087d9a4f06398b3e04825487805e2d7375888" # v1.52.2
+        uses: "crate-ci/typos@v1.52.2"
 
   format:
     name: "Check code format"
@@ -32,10 +32,6 @@ jobs:
       - name: "Install prettier"
         run: |
           yarn global add prettier
-
-      - name: "Install black"
-        run: |
-          pip install git+https://github.com/psf/black
 
       - name: "Check Markdown format"
         run: |
@@ -61,8 +57,9 @@ jobs:
           exit $EXIT_CODE;
 
       - name: "Check Python format"
-        run: |
-          black --check .
+        uses: "psf/black@stable"
+        with:
+          options: "--check"
 
       - name: "Check Rust format"
         run: |
