@@ -668,3 +668,20 @@ where
         )
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use crate::types::Felt;
+
+    #[test]
+    #[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+    fn felt_from_hex_overflows() {
+        let modulus = "800000000000011000000000000000000000000000000000000000000000001";
+        let parsed = Felt::from_hex(modulus);
+
+        assert!(
+            parsed.is_ok(),
+            "If you see this message, delete this test and revisit issue #217"
+        );
+    }
+}
