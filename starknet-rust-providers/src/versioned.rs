@@ -53,10 +53,9 @@ where
             .parse()
             .map_err(VersionedProviderError::InvalidRequirements)?;
 
-        req.matches(&node_version)
-            .ok_or(VersionedProviderError::IncompatibleVersion(
-                node_version.clone(),
-            ))?;
+        if !req.matches(&node_version) {
+            return Err(VersionedProviderError::IncompatibleVersion(node_version).into());
+        }
 
         Ok(Self {
             inner,
@@ -67,7 +66,7 @@ where
     fn assert_version(&self, version: Version) -> Result<(), ProviderError> {
         self.node_version
             .ge(&version)
-            .ok_or_else(|| VersionedProviderError::IncompatibleVersion(version).into())
+            .ok_or_else(|| VersionedProviderError::MethodNotSupported(version).into())
     }
 }
 
@@ -633,9 +632,12 @@ pub enum VersionedProviderError {
     /// A malformed version requirement or node-reported version.
     #[error("Could not parse requirements")]
     InvalidRequirements(semver::Error),
-    /// The node's version falls outside the requested range or below the method minimum.
-    #[error("Starknet JSON-RPC {0} or later is required")]
-    IncompatibleVersion(semver::Version),
+    /// The node reported a version outside the requested range.
+    #[error("Node's Starknet JSON-RPC version {0} does not meet the requirements")]
+    IncompatibleVersion(Version),
+    /// The method requires at least the specified version.
+    #[error("Method requires Starknet JSON-RPC {0} or later")]
+    MethodNotSupported(Version),
 }
 
 impl From<VersionedProviderError> for ProviderError {
@@ -704,16 +706,14 @@ mod tests {
         JsonRpcClient::new(MockTransport(Mutex::new(responses.into())))
     }
 
-    fn assert_incompatible_version(error: &ProviderError, expected: &Version) {
+    fn versioned_provider_error(error: &ProviderError) -> &VersionedProviderError {
         let ProviderError::Other(inner) = error else {
             panic!("expected a versioned provider error, got {error:?}");
         };
-        let Some(VersionedProviderError::IncompatibleVersion(version)) =
-            inner.as_any().downcast_ref()
-        else {
-            panic!("expected an incompatible version error, got {error:?}");
-        };
-        assert_eq!(version, expected);
+        inner
+            .as_any()
+            .downcast_ref()
+            .unwrap_or_else(|| panic!("expected a versioned provider error, got {error:?}"))
     }
 
     #[tokio::test]
@@ -733,7 +733,11 @@ mod tests {
         )
         .await
         .unwrap_err();
-        assert_incompatible_version(&error, &Version::new(0, 11, 0));
+        assert!(matches!(
+            versioned_provider_error(&error),
+            VersionedProviderError::IncompatibleVersion(version)
+                if *version == Version::new(0, 11, 0)
+        ));
     }
 
     #[tokio::test]
@@ -756,6 +760,10 @@ mod tests {
             .unwrap();
         let block_id = BlockId::Tag(BlockTag::Latest);
         let error = provider.estimate_fee([], [], block_id).await.unwrap_err();
-        assert_incompatible_version(&error, &Version::new(0, 10, 2));
+        assert!(matches!(
+            versioned_provider_error(&error),
+            VersionedProviderError::MethodNotSupported(version)
+                if *version == Version::new(0, 10, 2)
+        ));
     }
 }
