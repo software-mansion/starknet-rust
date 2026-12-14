@@ -534,3 +534,113 @@ impl ProviderImplError for VersionedProviderError {
         self
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use std::{collections::VecDeque, sync::Mutex};
+
+    use semver::Version;
+    use serde::{Serialize, de::DeserializeOwned};
+    use serde_json::{Value, json};
+    use starknet_rust_core::types::{BlockId, BlockTag};
+
+    use super::{VersionedProvider, VersionedProviderError};
+    use crate::{
+        JsonRpcClient, Provider, ProviderError, ProviderRequestData,
+        jsonrpc::{JsonRpcMethod, JsonRpcResponse, JsonRpcTransport},
+    };
+
+    #[derive(Debug)]
+    struct MockTransport(Mutex<VecDeque<Value>>);
+
+    #[cfg_attr(not(target_arch = "wasm32"), async_trait::async_trait)]
+    #[cfg_attr(target_arch = "wasm32", async_trait::async_trait(?Send))]
+    impl JsonRpcTransport for MockTransport {
+        type Error = serde_json::Error;
+
+        async fn send_request<P, R>(
+            &self,
+            method: JsonRpcMethod,
+            _: P,
+        ) -> Result<JsonRpcResponse<R>, Self::Error>
+        where
+            P: Serialize + Send + Sync,
+            R: DeserializeOwned + Send,
+        {
+            let response = self
+                .0
+                .lock()
+                .unwrap()
+                .pop_front()
+                .unwrap_or_else(|| panic!("unexpected RPC request: {method:?}"));
+
+            serde_json::from_value(response)
+        }
+
+        async fn send_requests<R>(&self, _: R) -> Result<Vec<JsonRpcResponse<Value>>, Self::Error>
+        where
+            R: AsRef<[ProviderRequestData]> + Send + Sync,
+        {
+            panic!("unexpected batch request");
+        }
+    }
+
+    fn client(responses: impl Into<VecDeque<Value>>) -> JsonRpcClient<MockTransport> {
+        JsonRpcClient::new(MockTransport(Mutex::new(responses.into())))
+    }
+
+    fn assert_incompatible_version(error: &ProviderError, expected: &Version) {
+        let ProviderError::Other(inner) = error else {
+            panic!("expected a versioned provider error, got {error:?}");
+        };
+        let Some(VersionedProviderError::IncompatibleVersion(version)) =
+            inner.as_any().downcast_ref()
+        else {
+            panic!("expected an incompatible version error, got {error:?}");
+        };
+        assert_eq!(version, expected);
+    }
+
+    #[tokio::test]
+    async fn checks_node_version_against_user_requirements() {
+        let requirements = ">=0.10.1, <0.11.0";
+        let provider = VersionedProvider::from_requirements(
+            client([json!({"id": 1, "result": "0.10.2"})]),
+            requirements,
+        )
+        .await
+        .unwrap();
+        assert_eq!(provider.spec_version().await.unwrap(), "0.10.2");
+
+        let error = VersionedProvider::from_requirements(
+            client([json!({"id": 1, "result": "0.11.0"})]),
+            requirements,
+        )
+        .await
+        .unwrap_err();
+        assert_incompatible_version(&error, &Version::new(0, 11, 0));
+    }
+
+    #[tokio::test]
+    async fn allows_method_when_node_version_supports_it() {
+        let provider = VersionedProvider::new(client([
+            json!({"id": 1, "result": "0.10.2"}),
+            json!({"id": 1, "result": []}),
+        ]))
+        .await
+        .unwrap();
+        let block_id = BlockId::Tag(BlockTag::Latest);
+        let fees = provider.estimate_fee([], [], block_id).await.unwrap();
+        assert_eq!(fees, []);
+    }
+
+    #[tokio::test]
+    async fn rejects_method_when_node_version_is_too_old() {
+        let provider = VersionedProvider::new(client([json!({"id": 1, "result": "0.10.1"})]))
+            .await
+            .unwrap();
+        let block_id = BlockId::Tag(BlockTag::Latest);
+        let error = provider.estimate_fee([], [], block_id).await.unwrap_err();
+        assert_incompatible_version(&error, &Version::new(0, 10, 2));
+    }
+}
