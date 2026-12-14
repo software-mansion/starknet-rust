@@ -23,7 +23,7 @@ const STARKNET_0_10_0: Version = Version::new(0, 10, 0);
 const STARKNET_0_10_1: Version = Version::new(0, 10, 1);
 const STARKNET_0_10_2: Version = Version::new(0, 10, 2);
 
-/// TODO: docs
+/// A provider wrapper that enforces minimum Starknet JSON-RPC versions.
 #[derive(Debug)]
 pub struct VersionedProvider<T> {
     inner: T,
@@ -34,12 +34,12 @@ impl<T> VersionedProvider<T>
 where
     T: Provider,
 {
-    /// TODO: docs
+    /// Creates a provider.
     pub async fn new(inner: T) -> Result<Self, ProviderError> {
         Self::from_req(inner, VersionReq::STAR).await
     }
 
-    /// TODO: docs
+    /// Requires the node's version to satisfy given semver requirements `req`.
     pub async fn from_requirements(inner: T, req: &str) -> Result<Self, ProviderError> {
         let req = VersionReq::parse(req).map_err(VersionedProviderError::InvalidRequirements)?;
 
@@ -84,13 +84,19 @@ impl<T> Provider for VersionedProvider<T>
 where
     T: Provider + Sync + Send,
 {
-    /// TODO: docs
+    /// Returns the version of the Starknet JSON-RPC specification being used.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn spec_version(&self) -> Result<String, ProviderError> {
         self.assert_version(STARKNET_0_9_0)?;
         Ok(self.node_version.to_string())
     }
 
-    /// TODO: docs
+    /// Returns the version of the Starknet being used.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.10.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.10.0).
     async fn starknet_version<B>(&self, block_id: B) -> Result<String, ProviderError>
     where
         B: AsRef<BlockId> + Send + Sync,
@@ -98,7 +104,10 @@ where
         versioned_call!(self, STARKNET_0_10_0, starknet_version(block_id))
     }
 
-    /// TODO: docs
+    /// Gets block information with transaction hashes given the block id.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.10.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.10.0).
     async fn get_block_with_tx_hashes<B>(
         &self,
         block_id: B,
@@ -109,7 +118,10 @@ where
         versioned_call!(self, STARKNET_0_10_0, get_block_with_tx_hashes(block_id))
     }
 
-    /// TODO: docs
+    /// Gets block information with full transactions given the block id.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.10.1](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.10.1).
     async fn get_block_with_txs<B>(
         &self,
         block_id: B,
@@ -125,7 +137,10 @@ where
         )
     }
 
-    /// TODO: docs
+    /// Gets block information with full transactions and receipts given the block id.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.10.1](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.10.1).
     async fn get_block_with_receipts<B>(
         &self,
         block_id: B,
@@ -141,7 +156,10 @@ where
         )
     }
 
-    /// TODO: docs
+    /// Gets the information about the result of executing the requested block.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn get_state_update<B>(
         &self,
         block_id: B,
@@ -152,7 +170,10 @@ where
         versioned_call!(self, STARKNET_0_9_0, get_state_update(block_id))
     }
 
-    /// TODO: docs
+    /// Gets the value of the storage at the given address and key.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.10.1](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.10.1).
     async fn get_storage_at<A, K, B>(
         &self,
         contract_address: A,
@@ -172,7 +193,11 @@ where
         )
     }
 
-    /// TODO: docs
+    /// Given an l1 tx hash, returns the associated `l1_handler` tx hashes and statuses for all L1 ->
+    /// L2 messages sent by the l1 transaction, ordered by the l1 tx sending order
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn get_messages_status(
         &self,
         transaction_hash: Hash256,
@@ -180,7 +205,11 @@ where
         versioned_call!(self, STARKNET_0_9_0, get_messages_status(transaction_hash))
     }
 
-    /// TODO: docs
+    /// Gets the transaction status (possibly reflecting that the tx is still in the mempool, or
+    /// dropped from it).
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn get_transaction_status<H>(
         &self,
         transaction_hash: H,
@@ -195,7 +224,10 @@ where
         )
     }
 
-    /// TODO: docs
+    /// Gets the details and status of a submitted transaction.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.10.1](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.10.1).
     async fn get_transaction_by_hash<H>(
         &self,
         transaction_hash: H,
@@ -211,7 +243,10 @@ where
         )
     }
 
-    /// TODO: docs
+    /// Gets the details of a transaction by a given block id and index.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.10.1](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.10.1).
     async fn get_transaction_by_block_id_and_index<B>(
         &self,
         block_id: B,
@@ -228,7 +263,10 @@ where
         )
     }
 
-    /// TODO: docs
+    /// Gets the details of a transaction by a given block number and index.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn get_transaction_receipt<H>(
         &self,
         transaction_hash: H,
@@ -243,7 +281,10 @@ where
         )
     }
 
-    /// TODO: docs
+    /// Gets the contract class definition in the given block associated with the given hash.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn get_class<B, H>(
         &self,
         block_id: B,
@@ -256,7 +297,11 @@ where
         versioned_call!(self, STARKNET_0_9_0, get_class(block_id, class_hash))
     }
 
-    /// TODO: docs
+    /// Gets the contract class hash in the given block for the contract deployed at the given
+    /// address.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn get_class_hash_at<B, A>(
         &self,
         block_id: B,
@@ -273,7 +318,10 @@ where
         )
     }
 
-    /// TODO: docs
+    /// Gets the contract class definition in the given block at the given address.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn get_class_at<B, A>(
         &self,
         block_id: B,
@@ -290,7 +338,10 @@ where
         )
     }
 
-    /// TODO: docs
+    /// Gets the number of transactions in a block given a block id.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn get_block_transaction_count<B>(&self, block_id: B) -> Result<u64, ProviderError>
     where
         B: AsRef<BlockId> + Send + Sync,
@@ -298,7 +349,10 @@ where
         versioned_call!(self, STARKNET_0_9_0, get_block_transaction_count(block_id))
     }
 
-    /// TODO: docs
+    /// Calls a starknet function without creating a Starknet transaction.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn call<R, B>(&self, request: R, block_id: B) -> Result<Vec<Felt>, ProviderError>
     where
         R: AsRef<FunctionCall> + Send + Sync,
@@ -307,7 +361,10 @@ where
         versioned_call!(self, STARKNET_0_9_0, call(request, block_id))
     }
 
-    /// TODO: docs
+    /// Estimates the fee for a given Starknet transaction.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.10.2](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.10.2).
     async fn estimate_fee<R, S, B>(
         &self,
         request: R,
@@ -326,7 +383,10 @@ where
         )
     }
 
-    /// TODO: docs
+    /// Estimates the fee for sending an L1-to-L2 message.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn estimate_message_fee<M, B>(
         &self,
         message: M,
@@ -343,27 +403,42 @@ where
         )
     }
 
-    /// TODO: docs
+    /// Gets the most recent accepted block number.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn block_number(&self) -> Result<u64, ProviderError> {
         versioned_call!(self, STARKNET_0_9_0, block_number())
     }
 
-    /// TODO: docs
+    /// Gets the most recent accepted block hash and number.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn block_hash_and_number(&self) -> Result<BlockHashAndNumber, ProviderError> {
         versioned_call!(self, STARKNET_0_9_0, block_hash_and_number())
     }
 
-    /// TODO: docs
+    /// Returns the currently configured Starknet chain id.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn chain_id(&self) -> Result<Felt, ProviderError> {
         versioned_call!(self, STARKNET_0_9_0, chain_id())
     }
 
-    /// TODO: docs
+    /// Returns an object about the sync status, or false if the node is not synching.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn syncing(&self) -> Result<SyncStatusType, ProviderError> {
         versioned_call!(self, STARKNET_0_9_0, syncing())
     }
 
-    /// TODO: docs
+    /// Returns all events matching the given filter.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.10.1](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.10.1).
     async fn get_events(
         &self,
         filter: EventFilter,
@@ -377,7 +452,10 @@ where
         )
     }
 
-    /// TODO: docs
+    /// Gets the nonce associated with the given address in the given block.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn get_nonce<B, A>(&self, block_id: B, contract_address: A) -> Result<Felt, ProviderError>
     where
         B: AsRef<BlockId> + Send + Sync,
@@ -386,7 +464,12 @@ where
         versioned_call!(self, STARKNET_0_9_0, get_nonce(block_id, contract_address))
     }
 
-    /// TODO: docs
+    /// Get merkle paths in one of the state tries: global state, classes, individual contract.
+    /// A single request can query for any mix of the three types of storage proofs (classes,
+    /// contracts, and storage).
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn get_storage_proof<B, H, A, K>(
         &self,
         block_id: B,
@@ -412,7 +495,10 @@ where
         )
     }
 
-    /// TODO: docs
+    /// Submits a new transaction to be added to the chain.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.10.2](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.10.2).
     async fn add_invoke_transaction<I>(
         &self,
         invoke_transaction: I,
@@ -427,7 +513,10 @@ where
         )
     }
 
-    /// TODO: docs
+    /// Submits a new transaction to be added to the chain.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn add_declare_transaction<D>(
         &self,
         declare_transaction: D,
@@ -442,7 +531,10 @@ where
         )
     }
 
-    /// TODO: docs
+    /// Submits a new deploy account transaction.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn add_deploy_account_transaction<D>(
         &self,
         deploy_account_transaction: D,
@@ -457,7 +549,11 @@ where
         )
     }
 
-    /// TODO: docs
+    /// For a given executed transaction, returns the trace of its execution, including internal
+    /// calls.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn trace_transaction<H>(
         &self,
         transaction_hash: H,
@@ -468,7 +564,16 @@ where
         versioned_call!(self, STARKNET_0_9_0, trace_transaction(transaction_hash))
     }
 
-    /// TODO: docs
+    /// Simulates a given sequence of transactions on the requested state, and generate the
+    /// execution traces. Note that some of the transactions may revert, in which case no error is
+    /// thrown, but revert details can be seen on the returned trace object.
+    ///
+    /// Note that some of the transactions may revert, this will be reflected by the `revert_error`
+    /// property in the trace. Other types of failures (e.g. unexpected error or failure in the
+    /// validation phase) will result in `TRANSACTION_EXECUTION_ERROR`.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.10.2](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.10.2).
     async fn simulate_transactions<B, TX, S>(
         &self,
         block_id: B,
@@ -487,7 +592,10 @@ where
         )
     }
 
-    /// TODO: docs
+    /// Retrieves traces for all transactions in the given block.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.10.1](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.10.1).
     async fn trace_block_transactions<B>(
         &self,
         block_id: B,
@@ -503,7 +611,11 @@ where
         )
     }
 
-    /// TODO: docs
+    /// Sends multiple requests in parallel. The function call fails if any of the requests fails.
+    /// Implementations must guarantee that responses follow the exact order as the requests.
+    ///
+    /// Available since Starknet JSON-RPC
+    /// [v0.9.0](https://github.com/starkware-libs/starknet-specs/releases/tag/v0.9.0).
     async fn batch_requests<R>(
         &self,
         requests: R,
@@ -515,10 +627,13 @@ where
     }
 }
 
+/// Errors from parsing or checking Starknet JSON-RPC versions.
 #[derive(Debug, thiserror::Error)]
 pub enum VersionedProviderError {
+    /// A malformed version requirement or node-reported version.
     #[error("Could not parse requirements")]
     InvalidRequirements(semver::Error),
+    /// The node's version falls outside the requested range or below the method minimum.
     #[error("Starknet JSON-RPC {0} or later is required")]
     IncompatibleVersion(semver::Version),
 }
