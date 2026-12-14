@@ -33,10 +33,6 @@ jobs:
         run: |
           yarn global add prettier
 
-      - name: "Install black"
-        run: |
-          pip install git+https://github.com/psf/black
-
       - name: "Check Markdown format"
         run: |
           prettier --check "**/*.md"
@@ -61,8 +57,9 @@ jobs:
           exit $EXIT_CODE;
 
       - name: "Check Python format"
-        run: |
-          black --check .
+        uses: "psf/black@stable"
+        with:
+          options: "--check"
 
       - name: "Check Rust format"
         run: |
