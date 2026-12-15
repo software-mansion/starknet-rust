@@ -66,6 +66,7 @@ where
     fn assert_version(&self, version: Version) -> Result<(), ProviderError> {
         self.node_version
             .ge(&version)
+            .then_some(())
             .ok_or_else(|| VersionedProviderError::MethodNotSupported(version).into())
     }
 }
