@@ -23,6 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Building with the `ledger` feature on Linux now requires the `libudev` development package, such as `libudev-dev` on Debian and Ubuntu ([#184]).
 - **Breaking:** `LocalWallet` and `LedgerSigner` now implement `AccountSigner` in addition to `Signer`, so an unqualified `signer.is_interactive(..)` call no longer resolves. Call it through `Signer::is_interactive(&signer, ..)` ([#190]).
 
+### Fixed
+
+- SNIP-12 typed data now accepts non-negative numbers and numeric strings for `i128` fields, like starknet.js. Before, only negative JSON numbers were accepted and `"I128": 123` failed with `UnexpectedValueType`.
+
 ## [0.20.1] - 2026-10-22
 
 ### Added

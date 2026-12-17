@@ -1,4 +1,4 @@
-use alloc::{borrow::ToOwned, vec::Vec};
+use alloc::{borrow::ToOwned, format, vec::Vec};
 use core::str::FromStr;
 use crypto_bigint::U256 as RawU256;
 use starknet_rust_crypto::{PedersenHasher, PoseidonHasher};
@@ -411,13 +411,31 @@ impl Encoder {
             CommonTypeReference::I128 => {
                 let int_value = match value {
                     Value::SignedInteger(int_value) => *int_value,
-                    Value::String(_)
-                    | Value::UnsignedInteger(_)
-                    | Value::Boolean(_)
-                    | Value::Object(_)
-                    | Value::Array(_) => {
+                    // Non-negative JSON numbers are parsed as `UnsignedInteger`.
+                    Value::UnsignedInteger(int_value) => i128::try_from(*int_value)
+                        .map_err(|_| TypedDataError::InvalidNumber(format!("{int_value}")))?,
+                    // Technically SNIP-12 does not allow strings here but `starknet.js` does, so we
+                    // do it here to be compatible.
+                    Value::String(str_value) => str_value
+                        .strip_prefix("0x")
+                        .map_or_else(
+                            || str_value.parse::<i128>().ok(),
+                            |hex_str| {
+                                if hex_str.chars().all(|c| c.is_ascii_hexdigit()) {
+                                    i128::from_str_radix(hex_str, 16).ok()
+                                } else {
+                                    None
+                                }
+                            },
+                        )
+                        .ok_or_else(|| TypedDataError::InvalidNumber(str_value.to_owned()))?,
+                    Value::Boolean(_) | Value::Object(_) | Value::Array(_) => {
                         return Err(TypedDataError::UnexpectedValueType {
-                            expected: &[ValueKind::UnsignedInteger, ValueKind::String],
+                            expected: &[
+                                ValueKind::SignedInteger,
+                                ValueKind::UnsignedInteger,
+                                ValueKind::String,
+                            ],
                             actual: value.kind(),
                         });
                     }
