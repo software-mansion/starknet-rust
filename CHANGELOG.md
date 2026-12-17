@@ -23,6 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Building with the `ledger` feature on Linux now requires the `libudev` development package, such as `libudev-dev` on Debian and Ubuntu ([#184]).
 - **Breaking:** `LocalWallet` and `LedgerSigner` now implement `AccountSigner` in addition to `Signer`, so an unqualified `signer.is_interactive(..)` call no longer resolves. Call it through `Signer::is_interactive(&signer, ..)` ([#190]).
 
+### Removed
+
+- **Breaking:** Removed the deprecated `SequencerGatewayProvider` from `starknet-rust-providers`, together with the `sequencer` module, the `SequencerGatewayProviderError` re-export and the `AnyProvider::SequencerGateway` variant. Use `JsonRpcClient` instead ([#220]).
+
 ## [0.20.1] - 2026-10-22
 
 ### Added
@@ -132,3 +136,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#185]: https://github.com/software-mansion/starknet-rust/pull/185
 [#188]: https://github.com/software-mansion/starknet-rust/pull/188
 [#190]: https://github.com/software-mansion/starknet-rust/pull/190
+[#220]: https://github.com/software-mansion/starknet-rust/pull/220

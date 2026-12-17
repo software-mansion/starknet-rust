@@ -25,7 +25,6 @@ starknet-rust = "0.20.1"
 
 ## Features
 
-- [x] Sequencer gateway / feeder gateway client
 - [x] Full node JSON-RPC API client
   - [x] HTTP transport
   - [x] WebSocket transport (subscriptions only)

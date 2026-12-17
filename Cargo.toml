@@ -67,7 +67,6 @@ crypto-bigint = { version = "0.7.5", default-features = false }
 cxx = "1.0"
 digest = { version = "0.11.3", default-features = false }
 eth-keystore = { version = "0.5.0", default-features = false }
-ethereum-types = "0.16.0"
 flate2 = "1.1.10"
 foldhash = { version = "0.2.0", default-features = false }
 futures-util = "0.3.34"
