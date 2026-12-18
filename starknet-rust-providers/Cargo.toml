@@ -22,6 +22,7 @@ log.workspace = true
 url.workspace = true
 reqwest.workspace = true
 thiserror.workspace = true
+semver = { workspace = true, features = ["std"] }
 serde.workspace = true
 serde_json.workspace = true
 serde_with = { workspace = true, features = ["std"] }
@@ -34,7 +35,6 @@ getrandom = { workspace = true, features = ["js"] }
 starknet-rust-providers = { path = ".", features = ["no_unknown_fields"] }
 tokio = { workspace = true, features = ["full"] }
 test-common.workspace = true
-semver = { workspace = true, features = ["std"] }
 
 [features]
 default = ["std"]

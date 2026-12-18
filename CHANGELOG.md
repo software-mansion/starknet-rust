@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `EthSigner`, a secp256k1 signer producing five-felt Cairo `EthSignature` values, and `EthVerifyingKey` to verify them, behind the new `eth` feature ([#190]).
 - `EncodedAccount`, an `Account` implementation that works with any `AccountSigner`, such as `EthSigner` with an Ethereum account contract ([#190]).
 - `EncodedAccountFactory`, an `AccountFactory` implementation that deploys an account with `DEPLOY_ACCOUNT` signed by any `AccountSigner` ([#190]).
+- `VersionedProvider`, a `Provider` implementation enforcing correct versions of a node.
 
 ### Changed
 
