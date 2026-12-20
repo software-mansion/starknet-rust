@@ -1,4 +1,4 @@
-//! Clients for interacting with Starknet nodes and sequencers.
+//! Clients for interacting with Starknet nodes.
 //!
 //! This crate provides the [`Provider`] trait for abstraction over means of accessing the Starknet
 //! network. The most commonly used implementation is [`JsonRpcClient`] with

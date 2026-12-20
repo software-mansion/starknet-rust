@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking:** Ledger APDU status errors now surface through `LedgerError::TransportError`; the `UnknownResponseCode` and `UnsuccessfulRequest` variants were removed ([#184]).
 - Building with the `ledger` feature on Linux now requires the `libudev` development package, such as `libudev-dev` on Debian and Ubuntu ([#184]).
 - **Breaking:** `LocalWallet` and `LedgerSigner` now implement `AccountSigner` in addition to `Signer`, so an unqualified `signer.is_interactive(..)` call no longer resolves. Call it through `Signer::is_interactive(&signer, ..)` ([#190]).
+- **Breaking:** `AnyProvider` in `starknet-rust-providers` is now `#[non_exhaustive]`, so matches on it from outside the crate need a wildcard arm ([#220]).
 
 ### Removed
 
