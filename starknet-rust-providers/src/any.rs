@@ -27,6 +27,7 @@ use crate::{
 /// NOTE: This type was introduced when [Provider] was not Box-able. It should be reviewed whether
 ///       it's still needed anymore.
 #[derive(Debug)]
+#[non_exhaustive]
 pub enum AnyProvider {
     /// JSON-RPC provider.
     JsonRpcHttp(JsonRpcClient<HttpTransport>),
