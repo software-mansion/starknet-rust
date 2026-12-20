@@ -55,28 +55,28 @@ starknet-rust-tokio-tungstenite = { version = "0.20.1", path = "./starknet-rust-
 test-common = { path = "./utils/test-common" }
 
 async-trait = "0.1.92"
-auto_impl = "1.3.0"
+auto_impl = "1.4.0"
 base64 = { version = "0.23.1", default-features = false }
 bincode = "1.3.3" # https://github.com/software-mansion/starknet-rust/issues/78
 blake2 = { version = "0.11.0", default-features = false }
-coins-bip32 = "0.17.1"
-coins-ledger = { version = "0.17.1", default-features = false }
+coins-bip32 = "0.17.2"
+coins-ledger = { version = "0.17.2", default-features = false }
 console_error_panic_hook = "0.1.7"
 criterion = { version = "0.8.2", default-features = false }
-crypto-bigint = { version = "0.7.5", default-features = false }
+crypto-bigint = { version = "0.7.12", default-features = false }
 cxx = "1.0"
 digest = { version = "0.11.3", default-features = false }
 eth-keystore = { version = "0.5.0", default-features = false }
 ethereum-types = "0.16.0"
-flate2 = "1.1.10"
+flate2 = "1.1.11"
 foldhash = { version = "0.2.0", default-features = false }
 futures-util = "0.3.34"
 getrandom = "0.2.17"
 hex = { version = "0.4.3", default-features = false }
 hex-literal = "1.1.0"
 hmac = { version = "0.13.0", default-features = false }
-indexmap = { version = "2.14.2", default-features = false }
-log = "0.4.34"
+indexmap = { version = "2.15.0", default-features = false }
+log = "0.4.35"
 num-bigint = { version = "0.5.1", default-features = false }
 num-integer = { version = "0.1.47", default-features = false }
 num-traits = { version = "0.2.19", default-features = false }
@@ -86,26 +86,26 @@ rand = { version = "0.8.8", default-features = false }
 reqwest = { version = "0.13.5", default-features = false, features = ["rustls"] }
 rfc6979 = { version = "0.5.0", default-features = false }
 semver = { version = "1.0.28", default-features = false }
-serde = { version = "1.0.229", default-features = false }
-serde_json = { version = "1.0.151", default-features = false }
+serde = { version = "1.0.230", default-features = false }
+serde_json = { version = "1.0.157", default-features = false }
 serde_json_pythonic = { version = "0.1.2", default-features = false }
-serde_with = { version = "3.24.0", default-features = false }
-sha2 = { version = "0.11.0", default-features = false }
+serde_with = { version = "3.25.0", default-features = false }
+sha2 = { version = "0.11.3", default-features = false }
 sha3 = { version = "0.12.0", default-features = false }
 speculos-client = { path = "./utils/speculos-client" }
 starknet-types-core = { version = "0.2.4", default-features = false }
 syn = "2.0.119"
-test-case = "3.4.0"
+test-case = "3.4.1"
 thiserror = "2.0.21"
-tokio = { version = "1.53.1", default-features = false }
+tokio = { version = "1.54.2", default-features = false }
 tokio-tungstenite = "0.30.0"
-tokio-util = "0.7.19"
+tokio-util = "0.7.20"
 tungstenite = "0.30.0"
-url = "2.5.8"
-wasm-bindgen = "0.2.129"
-wasm-bindgen-test = "0.3.79"
+url = "2.5.9"
+wasm-bindgen = "0.2.130"
+wasm-bindgen-test = "0.3.80"
 worker = "0.8.7"
-zeroize = "1.9.0"
+zeroize = "1.9.2"
 
 [package.metadata.docs.rs]
 all-features = true
