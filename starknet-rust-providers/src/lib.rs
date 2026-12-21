@@ -29,3 +29,7 @@ pub use any::AnyProvider;
 
 // Re-export
 pub use url::Url;
+
+/// Module containing types related to version provider.
+pub mod versioned;
+pub use versioned::VersionedProvider;
