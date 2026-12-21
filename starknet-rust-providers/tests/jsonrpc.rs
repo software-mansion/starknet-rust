@@ -223,7 +223,7 @@ async fn jsonrpc_get_storage_at() {
 }
 
 #[tokio::test]
-#[ignore = "the test node's Ethereum endpoint does not index this old L1 transaction"]
+#[ignore = "TODO: (#232)"]
 async fn jsonrpc_get_messages_status_accepted() {
     let rpc_client = create_jsonrpc_client();
 
