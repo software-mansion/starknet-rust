@@ -372,7 +372,10 @@ impl From<UdcSelector> for Felt {
 mod tests {
     use starknet_rust_accounts::{ExecutionEncoding, SingleOwnerAccount};
     use starknet_rust_core::chain_id;
-    use starknet_rust_providers::SequencerGatewayProvider;
+    use starknet_rust_providers::{
+        Url,
+        jsonrpc::{HttpTransport, JsonRpcClient},
+    };
     use starknet_rust_signers::{LocalWallet, SigningKey};
 
     use super::*;
@@ -385,7 +388,7 @@ mod tests {
             Felt::from_hex("0x2bfd9564754d9b4a326da62b2f22b8fea7bbeffd62da4fcaea986c323b7aeb")
                 .unwrap(),
             SingleOwnerAccount::new(
-                SequencerGatewayProvider::starknet_alpha_sepolia(),
+                JsonRpcClient::new(HttpTransport::new(Url::parse("https://fake.url/").unwrap())),
                 LocalWallet::from_signing_key(SigningKey::from_random()),
                 Felt::from_hex("0xb1461de04c6a1aa3375bdf9b7723a8779c082ffe21311d683a0b15c078b5dc")
                     .unwrap(),

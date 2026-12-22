@@ -5,7 +5,7 @@ use starknet_rust_core::{
     types::{Call, ContractExecutionError, Felt, StarknetError, contract::SierraClass},
     utils::get_selector_from_name,
 };
-use starknet_rust_providers::{Provider, ProviderError, SequencerGatewayProvider};
+use starknet_rust_providers::{Provider, ProviderError};
 use starknet_rust_signers::{LocalWallet, SigningKey};
 use std::sync::Arc;
 use test_common::{
@@ -20,20 +20,6 @@ const CHAIN_ID: Felt = Felt::from_raw([
     18_446_744_073_708_869_172,
     1_555_806_712_078_248_243,
 ]);
-
-fn create_sequencer_client() -> SequencerGatewayProvider {
-    SequencerGatewayProvider::starknet_alpha_sepolia()
-}
-
-#[tokio::test]
-#[ignore = "endpoint deprecated since Starknet v0.12.3"]
-async fn can_get_nonce_with_sequencer() {
-    can_get_nonce_inner(
-        create_sequencer_client(),
-        "0x0372943f16a6036bed8ccc986d43ad3859ea05db327b49966198e04645ad2efd",
-    )
-    .await;
-}
 
 #[tokio::test]
 async fn can_get_nonce_with_jsonrpc() {
