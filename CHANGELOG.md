@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `Felt::try_from(Hash256)` now returns `ToFieldElementError` for hashes greater than or equal to the field prime instead of silently reducing them ([#234]).
+
 ## [0.21.0] - 2026-12-22
 
 ### Added
@@ -136,3 +140,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#188]: https://github.com/software-mansion/starknet-rust/pull/188
 [#189]: https://github.com/software-mansion/starknet-rust/pull/189
 [#190]: https://github.com/software-mansion/starknet-rust/pull/190
+[#234]: https://github.com/software-mansion/starknet-rust/pull/234
