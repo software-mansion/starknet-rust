@@ -195,7 +195,14 @@ impl TryFrom<&Hash256> for Felt {
     type Error = ToFieldElementError;
 
     fn try_from(value: &Hash256) -> Result<Self, Self::Error> {
-        Ok(Self::from_bytes_be(&value.inner))
+        // `Felt::from_bytes_be` silently reduces modulo the field prime, so values at or above the
+        // prime must be rejected explicitly. Big-endian byte arrays compare like the numbers they
+        // encode.
+        if value.inner <= Self::MAX.to_bytes_be() {
+            Ok(Self::from_bytes_be(&value.inner))
+        } else {
+            Err(ToFieldElementError)
+        }
     }
 }
 
@@ -267,6 +274,35 @@ mod tests {
 
         // Assert that the conversion from the `Felt` to `Hash256` is successful
         assert_eq!(Hash256::from_felt(&felt), hash_256);
+    }
+
+    #[test]
+    #[cfg_attr(target_arch = "wasm32", wasm_bindgen_test::wasm_bindgen_test)]
+    fn test_hash_256_to_felt() {
+        // The largest value that fits in a `Felt` (`P - 1`) converts losslessly
+        let max =
+            Hash256::from_hex("0x0800000000000011000000000000000000000000000000000000000000000000")
+                .unwrap();
+        assert_eq!(Felt::try_from(max).unwrap(), Felt::MAX);
+
+        // `P` itself and above are out of range and must not be silently reduced
+        let test_data = [
+            "0x0800000000000011000000000000000000000000000000000000000000000001",
+            "0xc51a543ef9563ad2545342b390b67edfcddf9886aa36846cf70382362fc5fab3",
+            "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        ];
+
+        for item in test_data {
+            let hash = Hash256::from_hex(item).unwrap();
+            assert!(
+                Felt::try_from(hash).is_err(),
+                "{item} should be out of range"
+            );
+            assert!(
+                Felt::try_from(&hash).is_err(),
+                "{item} should be out of range"
+            );
+        }
     }
 
     #[test]
