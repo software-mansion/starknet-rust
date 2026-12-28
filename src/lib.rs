@@ -6,8 +6,7 @@
 //! > _The underlying cryptography library `starknet-rust-crypto` does NOT provide constant-time
 //! > guarantees._
 //!
-//! `starknet-rust` is a Rust™ client library for Starknet. The current version offers full API
-//! coverage of the sequencer gateway and feeder gateway.
+//! `starknet-rust` is a Rust™ client library for Starknet.
 //!
 //! Future versions of `starknet-rust` will support all common features required for buildling client
 //! software for Starknet:
@@ -24,7 +23,7 @@
 //! ## `providers`
 //!
 //! The [`Provider`](providers::Provider) trait provides abstraction over Starknet data providers.
-//! Currently the only implementation is [`SequencerGatewayProvider`](providers::SequencerGatewayProvider).
+//! The most commonly used implementation is [`JsonRpcClient`](providers::JsonRpcClient).
 //!
 //! ## `contract`
 //!

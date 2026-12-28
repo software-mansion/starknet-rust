@@ -10,14 +10,11 @@ description = """
 Provider implementations for the starknet crate
 """
 keywords.workspace = true
-exclude = ["test-data/**"]
 
 [dependencies]
 starknet-rust-core = { workspace = true, features = ["std"] }
 async-trait.workspace = true
 auto_impl.workspace = true
-ethereum-types.workspace = true
-flate2.workspace = true
 log.workspace = true
 url.workspace = true
 reqwest.workspace = true

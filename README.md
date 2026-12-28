@@ -25,7 +25,6 @@ starknet-rust = "0.21.0"
 
 ## Features
 
-- [x] Sequencer gateway / feeder gateway client
 - [x] Full node JSON-RPC API client
   - [x] HTTP transport
   - [x] WebSocket transport (subscriptions only)
@@ -40,7 +39,7 @@ This workspace contains the following crates:
 
 - `starknet-rust`: Re-export of other sub-crates (recommended)
 - `starknet-rust-core`: Core data structures for interacting with Starknet
-- `starknet-rust-providers`: Abstraction and implementation of clients for interacting with Starknet nodes and sequencers
+- `starknet-rust-providers`: Abstraction and implementation of clients for interacting with Starknet nodes
 - `starknet-rust-contract`: Types for deploying and interacting with Starknet smart contracts
 - `starknet-rust-crypto`: **Low-level** cryptography utilities for Starknet
 - `starknet-rust-signers`: Starknet signer implementations

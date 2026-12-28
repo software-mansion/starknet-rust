@@ -35,14 +35,8 @@ use std::{any::Any, error::Error, fmt::Debug};
 
 /// A generic interface for any type allowing communication with a Starknet network.
 ///
-/// Historically, the only official way to access the network is through the sequencer gateway,
-/// implemented by [`SequencerGatewayProvider`](crate::sequencer::SequencerGatewayProvider), which
-/// has since been deprecated. Currently, the recommended way of accessing the network is via the
-/// JSON-RPC specification, implemented with [`JsonRpcClient`](crate::jsonrpc::JsonRpcClient).
-///
-/// The legacy [`SequencerGatewayProvider`](crate::sequencer::SequencerGatewayProvider) still
-/// implements this trait for backward compatibility reasons, but most of its methods no longer work
-/// in practice, as public sequencer servers have generally block access to most methods.
+/// The recommended way of accessing the network is via the JSON-RPC specification, implemented
+/// with [`JsonRpcClient`](crate::jsonrpc::JsonRpcClient).
 #[cfg_attr(not(target_arch = "wasm32"), async_trait)]
 #[cfg_attr(target_arch = "wasm32", async_trait(?Send))]
 #[auto_impl(&, Box, Arc)]
