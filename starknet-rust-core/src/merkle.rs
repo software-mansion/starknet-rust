@@ -6,7 +6,7 @@
 //!
 //! # Security
 //!
-//! A stateless verifier such as [`verify_proof`](crate::merkle::verify_proof) does not know the
+//! A stateless verifier such as [`verify_proof`] does not know the
 //! tree depth, so an internal node together with a shorter path also verifies. For leaves
 //! `[A, B, C, D]`, `H(A, B)` with the path `[H(C, D)]` reaches the root. This is inherent to
 //! sorted-pair trees (starknet.js and the OpenZeppelin Cairo verifier behave the same way). To rule
@@ -15,11 +15,11 @@
 //! - derive leaves with a hash that differs from the internal-node hash, for example
 //!   `poseidon_hash_many(&[domain_tag, ..leaf_data])` when nodes use Pedersen, and have the
 //!   verifier compute the leaf from the claim data instead of accepting it from the caller; or
-//! - when the tree is available, use [`MerkleTree::verify`](crate::merkle::MerkleTree::verify),
+//! - when the tree is available, use [`MerkleTree::verify`],
 //!   which also requires the path length to match the tree depth.
 //!
 //! Because an odd final node is paired with zero, `Felt::ZERO` is never accepted as a leaf: tree
-//! construction rejects it and [`verify_proof`](crate::merkle::verify_proof) returns `false` for
+//! construction rejects it and [`verify_proof`] returns `false` for
 //! it.
 
 use crate::types::Felt;

@@ -1,14 +1,14 @@
 //! Account signature verification and SRC-5 interface discovery.
 //!
-//! [`verify_message_hash`](crate::account_verification::verify_message_hash) and
-//! [`verify_typed_data`](crate::account_verification::verify_typed_data) ask the account contract
+//! [`verify_message_hash`] and
+//! [`verify_typed_data`] ask the account contract
 //! itself to check a signature, so they work with custom account signer schemes. By default they
 //! call `is_valid_signature` with `(hash, signature_length, signature...)` and accept SNIP-6's
 //! `VALID` or the legacy `1` as valid and `0` as invalid. For an older account's camelCase
 //! selector or other return conventions, pass explicit
-//! [`SignatureVerificationOptions`](crate::account_verification::SignatureVerificationOptions).
+//! [`SignatureVerificationOptions`].
 //!
-//! Every helper takes an explicit [`BlockId`](starknet_rust_core::types::BlockId) that controls
+//! Every helper takes an explicit [`BlockId`] that controls
 //! the state used for verification. Unrecognized return values, malformed responses, RPC failures
 //! and contract reverts are errors: they are never silently treated as an invalid signature or an
 //! unsupported interface.
